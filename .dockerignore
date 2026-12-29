@@ -1,0 +1,16 @@
+# 只将独立发布所需文件交给镜像构建
+**
+!server/
+!server/package.json
+!server/package-lock.json
+!server/dist/
+!server/dist/**
+!server/migrations/
+!server/migrations/**
+!frontend/
+!frontend/dist/
+!frontend/dist/**
+!deploy/
+!deploy/Dockerfile.backend
+!deploy/Dockerfile.frontend
+!deploy/nginx.conf

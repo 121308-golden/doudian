@@ -1,0 +1,48 @@
+# 本机工具、AI技能与运行缓存
+.agents/
+.codex/
+.tools/
+.runtime/
+**/.runtime/
+docs/local/
+tmp/
+
+# 依赖、构建结果、测试产物和发布归档
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+release/output/
+artifacts/
+server/test-results/
+coverage/
+*.tsbuildinfo
+
+# 数据库、上传文件、备份和日志
+data/
+backups/
+*.log
+*.pid
+
+# 环境配置与私钥；仅允许提交占位模板
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+
+# 编辑器和系统临时文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+*.tmp

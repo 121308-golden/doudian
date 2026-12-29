@@ -1,0 +1,24 @@
+name: 构建与基础检查
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: 安装后端依赖
+        run: npm ci --prefix server --no-fund --no-audit
+      - name: 构建前后端
+        run: npm run build
+      - name: 目录、权限与部署配置检查
+        run: npm test
+      - name: 验证独立发布包可以生成
+        run: npm run package

@@ -1,0 +1,60 @@
+name: doudian
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: doudian
+      POSTGRES_DB: doudian
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?请先生成数据库密码}
+    command: ["postgres", "-c", "max_connections=30", "-c", "shared_buffers=128MB", "-c", "work_mem=4MB"]
+    volumes:
+      - ../data/postgres:/var/lib/postgresql/data
+    mem_limit: 512m
+    shm_size: 128m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U doudian -d doudian"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+  app:
+    image: ${APP_IMAGE:-doudian-backend:local}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+    restart: unless-stopped
+    init: true
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      NODE_ENV: production
+      SERVE_FRONTEND: "false"
+      DATABASE_URL: postgres://doudian:${DB_PASSWORD}@db:5432/doudian
+      DB_POOL_SIZE: 5
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:8080}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SESSION_DAYS: 7
+      UPLOAD_DIR: /app/data/uploads
+    volumes:
+      - ../data/uploads:/app/data/uploads
+    depends_on:
+      db: {condition: service_healthy}
+    mem_limit: 512m
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+  nginx:
+    image: ${WEB_IMAGE:-doudian-frontend:local}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PREVIEW_PORT:-8080}:80"
+    depends_on:
+      app: {condition: service_healthy}
+    mem_limit: 64m
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}

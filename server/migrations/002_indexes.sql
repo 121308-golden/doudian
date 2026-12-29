@@ -1,0 +1,11 @@
+CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires);
+CREATE INDEX IF NOT EXISTS assets_owner ON assets(owner);
+CREATE INDEX IF NOT EXISTS contents_owner ON contents(owner,updated DESC);
+CREATE INDEX IF NOT EXISTS drafts_owner ON drafts(owner,updated DESC);
+CREATE INDEX IF NOT EXISTS projects_owner ON projects(owner,updated DESC);
+CREATE INDEX IF NOT EXISTS comments_target ON comments(target,created);
+CREATE INDEX IF NOT EXISTS messages_conversation ON messages(conversation_id,created);
+CREATE INDEX IF NOT EXISTS notifications_owner ON notifications(owner,created DESC);
+CREATE INDEX IF NOT EXISTS relations_target ON relations(kind,target);
+CREATE INDEX IF NOT EXISTS tickets_owner ON tickets(owner,updated DESC);
+CREATE INDEX IF NOT EXISTS reports_owner ON reports(owner,created DESC);

@@ -1,0 +1,49 @@
+{
+  "name": "doudian-server",
+  "version": "0.2.0",
+  "private": true,
+  "description": "豆点真实账号与免费社区服务",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "start:local": "node scripts/local.cjs",
+    "dev": "tsx src/main.ts",
+    "migrate": "tsx src/manage.ts migrate",
+    "admin:create": "tsx src/manage.ts admin",
+    "dev:db": "node scripts/dev-db.cjs",
+    "test": "tsx --test test/*.test.ts",
+    "test:browser": "node test/browser.cjs && node test/extra-browser.cjs",
+    "test:deploy": "node test/deploy.cjs",
+    "test:permissions": "tsx --test test/permissions.test.ts",
+    "test:split-ui": "node test/split-ui.cjs",
+    "test:recovery": "node test/recovery.cjs",
+    "test:prototype": "node ../tests/prototype/test-private-build.cjs && node ../tests/prototype/test-usability.cjs && node ../tests/prototype/test-regression-free.cjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "12.6.3",
+    "@nestjs/core": "12.6.3",
+    "@nestjs/platform-express": "12.6.3",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "pg": "^8.16.3",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.5",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^24.10.1",
+    "@types/pg": "^8.15.6",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "yaml": "^2.8.1"
+  },
+  "optionalDependencies": {
+    "@embedded-postgres/windows-x64": "17.7.0-beta.16"
+  }
+}

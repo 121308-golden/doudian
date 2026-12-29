@@ -1,0 +1,20 @@
+{
+  "name": "doudian",
+  "version": "0.3.0",
+  "private": true,
+  "description": "豆点：免费拼豆分享、图纸创作与在线跟拼平台",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "node frontend/build.cjs",
+    "build:backend": "npm --prefix server run build",
+    "preview": "node frontend/preview.cjs",
+    "start:backend": "npm --prefix server run start:local",
+    "test": "npm run test:structure && npm --prefix server run test:permissions && npm --prefix server run test:deploy",
+    "test:structure": "node scripts/check-structure.cjs",
+    "test:ui": "node server/test/split-ui.cjs",
+    "test:prototype": "node tests/prototype/test-admin-preview.cjs && node tests/prototype/test-studio-tutorial.cjs && node tests/prototype/test-prototype-shared-state.cjs && node tests/prototype/test-regression-free.cjs",
+    "test:integration": "npm --prefix server test",
+    "package": "node release/package.cjs"
+  }
+}
